@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b6ddc" />
+    <title>Asthma Tracker — Kuisioner</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <canvas id="bg-canvas" class="bg-canvas"></canvas>
+    <div class="bg-dots">
+      <span class="dot d1"></span>
+      <span class="dot d2"></span>
+      <span class="dot d3"></span>
+      <span class="dot d4"></span>
+      <span class="dot d5"></span>
+      <span class="dot d6"></span>
+      <span class="dot d7"></span>
+      <span class="dot d8"></span>
+      <span class="dot d9"></span>
+      <span class="dot d10"></span>
+      <span class="dot d11"></span>
+      <span class="dot d12"></span>
+    </div>
+    <div class="container">
+
+      <h1>Asthma Tracker</h1>
+      <p class="subtitle">Isi kuisioner untuk memprediksi tingkat risiko asma Anda</p>
+      <p class="subtitle">Website ini dibuat untuk membantu Anda memahami faktor-faktor yang mungkin meningkatkan risiko asma. Berdasarkan jawaban Anda, sistem akan menghitung perkiraan tingkat risiko sebagai acuan awal. Hasil bukan diagnosis medis; untuk kepastian dan penanganan yang tepat, konsultasikan dengan tenaga kesehatan profesional.</p>
+
+      <form id="risk-form" class="card">
+        <div class="field">
+          <label for="gender">Jenis Kelamin</label>
+          <select id="gender" name="gender" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="laki-laki">Laki-laki</option>
+            <option value="perempuan">Perempuan</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="age_group">Usia</label>
+          <select id="age_group" name="age_group" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="anak-anak">Anak-anak (6–12)</option>
+            <option value="remaja">Remaja (13–18)</option>
+            <option value="dewasa">Dewasa (19–59)</option>
+            <option value="lansia">Lansia (60+)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="smoke_chest_tightness">Apakah dada Anda sering sesak saat terpapar asap rokok?</label>
+          <select id="smoke_chest_tightness" name="smoke_chest_tightness" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="sering">Sering</option>
+            <option value="kadang-kadang">Kadang-kadang</option>
+            <option value="tidak pernah">Tidak pernah</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cold_dust_trigger">Apakah gejala muncul ketika Anda berada di daerah udara dingin atau terkena debu?</label>
+          <select id="cold_dust_trigger" name="cold_dust_trigger" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="iya">Iya</option>
+            <option value="tidak">Tidak</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="family_asthma">Apakah ada keluarga/kerabat yang memiliki riwayat asma?</label>
+          <select id="family_asthma" name="family_asthma" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="iya">Iya</option>
+            <option value="tidak">Tidak</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="exercise_trigger">Apakah gejala pernapasan muncul setelah berolahraga (berlari)?</label>
+          <select id="exercise_trigger" name="exercise_trigger" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="iya">Iya</option>
+            <option value="tidak">Tidak</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="night_shortness">Apakah Anda sering mengalami sesak napas di malam hari?</label>
+          <select id="night_shortness" name="night_shortness" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="sering">Sering</option>
+            <option value="kadang-kadang">Kadang-kadang</option>
+            <option value="tidak pernah">Tidak pernah</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="laugh_trigger">Apakah saat Anda ketawa berlebihan muncul suatu gejala?</label>
+          <select id="laugh_trigger" name="laugh_trigger" required class="native-select">
+            <option value="" disabled selected>Pilih salah satu</option>
+            <option value="iya">Iya</option>
+            <option value="tidak">Tidak</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">Prediksi Risiko</button>
+      </form>
+
+    </div>
+
+    <div id="result-modal" class="modal-overlay" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" aria-label="Tutup">×</button>
+        <div class="modal-body">
+          <h2 id="modal-title">Hasil Prediksi</h2>
+          <p class="modal-message"></p>
+          <p class="modal-reco"></p>
+          <div class="modal-answers"></div>
+          <p class="modal-disclaimer"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+  </html>
